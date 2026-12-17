@@ -258,7 +258,7 @@ h3.sub { font: 400 clamp(1.3rem, 2.4vw, 1.7rem)/1.1 var(--display); color: var(-
 .gd-x { position: absolute; top: 4px; right: 6px; border: 0; background: none; font-size: 1.2rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px; }
 .gd-m { border: 0; background: none; cursor: pointer; padding: 0; width: 112px; flex: none; filter: drop-shadow(0 12px 18px rgba(60,30,10,.35)); transition: transform .25s; }
 .gd-m:hover { transform: translateY(-4px) rotate(-3deg); }
-.gd-m img { width: 100%; }
+.gd-m img { width: 100%; transform: scaleX(-1); }
 .gd.pop .gd-b { animation: gdpop .45s cubic-bezier(.2,1.4,.4,1); }
 .gd.pop .gd-m { animation: gdhop .5s ease; }
 @keyframes gdpop { from { opacity: 0; transform: scale(.85) translateY(6px); } to { opacity: 1; transform: none; } }
