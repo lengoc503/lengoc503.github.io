@@ -246,6 +246,29 @@ h3.sub { font: 400 clamp(1.3rem, 2.4vw, 1.7rem)/1.1 var(--display); color: var(-
 .ft { background: var(--black); border-top: 1px solid #2a2320; color: #8f8176; font-size: .82rem; padding: 18px 0; }
 .ft .wrap { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
 
+/* Joyce dẫn đường */
+.gd { position: fixed; right: 18px; bottom: 14px; z-index: 40; display: flex; align-items: flex-end; gap: 4px; opacity: 0; transform: translateY(30px); transition: opacity .5s, transform .5s; pointer-events: none; }
+.gd.in { opacity: 1; transform: none; }
+.gd > * { pointer-events: auto; }
+.gd-b { position: relative; width: 250px; background: #fff; border: 1.5px solid var(--o); border-radius: 16px 16px 4px 16px; padding: 14px 16px 12px; box-shadow: 0 18px 40px -18px rgba(60,30,10,.55); margin-bottom: 70px; transform-origin: 100% 100%; transition: opacity .25s, transform .25s; }
+.gd-b::after { content: ""; position: absolute; right: -9px; bottom: 14px; width: 16px; height: 16px; background: #fff; border-right: 1.5px solid var(--o); border-bottom: 1.5px solid var(--o); transform: rotate(-45deg); }
+.gd-b p { font-size: .9rem; line-height: 1.45; color: var(--ink); font-weight: 600; padding-right: 10px; }
+.gd-n { margin-top: 10px; font: 800 .74rem/1 var(--font); letter-spacing: .05em; text-transform: uppercase; color: #fff; background: var(--o); border: 0; border-radius: 6px; padding: 9px 12px; cursor: pointer; }
+.gd-n:hover { background: var(--o-d); }
+.gd-x { position: absolute; top: 4px; right: 6px; border: 0; background: none; font-size: 1.2rem; line-height: 1; color: var(--muted); cursor: pointer; padding: 4px; }
+.gd-m { border: 0; background: none; cursor: pointer; padding: 0; width: 112px; flex: none; filter: drop-shadow(0 12px 18px rgba(60,30,10,.35)); transition: transform .25s; }
+.gd-m:hover { transform: translateY(-4px) rotate(-3deg); }
+.gd-m img { width: 100%; }
+.gd.pop .gd-b { animation: gdpop .45s cubic-bezier(.2,1.4,.4,1); }
+.gd.pop .gd-m { animation: gdhop .5s ease; }
+@keyframes gdpop { from { opacity: 0; transform: scale(.85) translateY(6px); } to { opacity: 1; transform: none; } }
+@keyframes gdhop { 30% { transform: translateY(-8px); } 60% { transform: translateY(0); } }
+.gd.min .gd-b { opacity: 0; transform: scale(.8); pointer-events: none; }
+.gd.min .gd-m { width: 78px; }
+@media (max-width: 640px) { .gd { right: 8px; bottom: 8px; } .gd-b { width: min(230px, calc(100vw - 110px)); margin-bottom: 50px; padding: 12px 14px 10px; } .gd-b p { font-size: .84rem; } .gd-m { width: 84px; } .gd.min .gd-m { width: 64px; } }
+@media (prefers-reduced-motion: reduce) { .gd, .gd-b, .gd-m { transition: none; animation: none !important; } }
+@media print { .gd { display: none; } }
+
 /* responsive */
 @media (max-width: 1000px) {
   .wg, .kcs, .cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -368,6 +391,37 @@ h3.sub { font: 400 clamp(1.3rem, 2.4vw, 1.7rem)/1.1 var(--display); color: var(-
 </section><section class="sec dark" id="lien-he"><div class="wrap"><div class="end"><h2>Sẵn sàng đồng hành cùng team</h2><p>Mình mong được trao đổi thêm về vị trí Content tại agency của bạn.</p>
 <div class="ct"><a href="mailto:lengoc6313@gmail.com"><small>Email</small>lengoc6313@gmail.com</a><a href="tel:0939278029"><small>Điện thoại · Zalo</small>0939 278 029</a><a class="" href="https://www.linkedin.com/in/ngoc-long-le-177289231/" target="_blank" rel="noopener noreferrer"><small>LinkedIn</small>ngoc-long-le</a><a class="" href="https://drive.google.com/file/d/1rwOJx2yzAkZyhfJcGajQLXvpWQyqJTx8/view?usp=drive_link" target="_blank" rel="noopener noreferrer"><small>CV</small>Xem CV</a></div></div></div></section>
 </main>
+<aside class="gd" id="gd" aria-label="Joyce dẫn đường">
+  <div class="gd-b" role="status" aria-live="polite"><button class="gd-x" type="button" aria-label="Ẩn hướng dẫn">×</button><p id="gd-t">Chào bạn! Mình là Joyce. Để mình dẫn bạn đi một vòng portfolio nhé.</p><button class="gd-n" id="gd-n" type="button">Bắt đầu →</button></div>
+  <button class="gd-m" id="gd-m" type="button" aria-label="Mở hướng dẫn của Joyce"><img src="anh/agency/joyce.webp" alt="Joyce"></button>
+</aside>
+<script>
+(function(){
+  var G=document.getElementById("gd"),T=document.getElementById("gd-t"),N=document.getElementById("gd-n"),M=document.getElementById("gd-m");
+  var steps=[
+    ["top","Chào bạn! Mình là Joyce. Để mình dẫn bạn đi một vòng portfolio nhé.","Bắt đầu →"],
+    ["nang-luc","Đây là 4 việc mình làm tốt nhất. Bấm vào khối nào cũng dẫn tới bằng chứng.","Xem ngành hàng →"],
+    ["nganh","Mình đã làm nội dung cho 8 ngành, bất động sản và B2B nằm ngay đầu.","Xem planning →"],
+    ["planning","Phần mình tâm đắc nhất: đi từ insight đến demo post cho từng thương hiệu.","Đọc bài viết →"],
+    ["bai-viet","Đọc thử vài đoạn mình viết nhé: PR, quảng cáo, social và SEO.","Xem đa kênh →"],
+    ["da-kenh","Nội dung của mình chạy trên Facebook, TikTok, YouTube, Zalo và website.","Xem hiệu quả →"],
+    ["hieu-qua","Số liệu nói thay mình: trước và sau khi tối ưu.","Cách mình làm việc →"],
+    ["phoi-hop","Cách mình phối hợp với design, giữ chất lượng và bắt trend.","Xem kinh nghiệm →"],
+    ["kinh-nghiem","Hành trình hơn 4 năm làm content của mình đây.","Liên hệ mình →"],
+    ["lien-he","Cảm ơn bạn đã xem hết! Mình rất mong được làm việc cùng team bạn.","Lên đầu trang ↑"]
+  ];
+  var cur=0;
+  function show(i){ if(i===cur&&T.textContent===steps[i][1])return; cur=i; G.classList.remove("pop"); void G.offsetWidth; T.textContent=steps[i][1]; N.textContent=steps[i][2]; G.classList.add("pop"); }
+  N.addEventListener("click",function(){ var nx=cur+1<steps.length?steps[cur+1][0]:"top"; var el=document.getElementById(nx); if(el) el.scrollIntoView({behavior:"smooth"}); });
+  document.querySelector(".gd-x").addEventListener("click",function(){ G.classList.add("min"); });
+  M.addEventListener("click",function(){ G.classList.toggle("min"); });
+  var els=steps.map(function(s){return document.getElementById(s[0]);});
+  function onScroll(){ var y=window.innerHeight*0.45, best=0; els.forEach(function(el,i){ if(el && el.getBoundingClientRect().top<=y) best=i; }); if((window.innerHeight+window.scrollY)>=document.body.scrollHeight-4) best=steps.length-1; show(best); }
+  var tk=false; window.addEventListener("scroll",function(){ if(!tk){ tk=true; requestAnimationFrame(function(){ tk=false; onScroll(); }); } },{passive:true});
+  if(window.innerWidth<640) G.classList.add("min");
+  setTimeout(function(){ G.classList.add("in"); },600);
+})();
+</script>
 <footer class="ft"><div class="wrap"><span>Lê Long Ngọc (Joyce) · Content Portfolio 2026</span><a href="#top">Lên đầu trang ↑</a></div></footer>
 <script>
 (function(){var v=document.querySelector(".vid video");if(!v||!("IntersectionObserver" in window))return;new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){v.preload="auto";var p=v.play();if(p&&p.catch)p.catch(function(){})}else v.pause()})},{threshold:.5}).observe(v)})();
